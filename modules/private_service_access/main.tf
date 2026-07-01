@@ -33,12 +33,12 @@ resource "google_compute_global_address" "google-managed-services-range" {
   ip_version    = var.ip_version
   labels        = var.labels
   address_type  = "INTERNAL"
-  network       = data.google_compute_network.main.self_link
+  network       = data.google_compute_network.main.id
 }
 
 # Creates the peering with the producer network.
 resource "google_service_networking_connection" "private_service_access" {
-  network                 = data.google_compute_network.main.self_link
+  network                 = data.google_compute_network.main.id
   service                 = "servicenetworking.googleapis.com"
   reserved_peering_ranges = [google_compute_global_address.google-managed-services-range.name]
   deletion_policy         = var.deletion_policy
